@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZBrush 生物の皮膚表現</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="deck" id="deck" aria-live="polite">
+    <section class="slide cover active" data-slide-title="タイトル">
+      <div class="slide-content title-grid">
+        <div>
+          <p class="chapter">ZBrush Detail Workflow</p>
+          <h1>ZBrush<br>生物の皮膚表現</h1>
+          <p class="subtitle">ブツブツ・イボ・鱗・毛穴の作り方</p>
+          <p class="keyline">大 → 中 → 小 のディテールで自然に作る</p>
+        </div>
+        <div class="hero-visual" aria-label="皮膚ディテールの階層図">
+          <div class="skin-sample large"></div>
+          <div class="skin-sample medium"></div>
+          <div class="skin-sample small"></div>
+          <div class="orbit-label one">大</div>
+          <div class="orbit-label two">中</div>
+          <div class="orbit-label three">小</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="最重要ポイント">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">最重要ポイント</p>
+          <h2>いきなり細かい<br>ブツブツを描かない</h2>
+          <div class="step-chain">
+            <span>大きい形</span>
+            <b></b>
+            <span>中くらいの凹凸</span>
+            <b></b>
+            <span>細かい毛穴</span>
+          </div>
+          <p class="note">この順番で重ねると、皮膚が「貼った模様」ではなく「生えている形」に見える。</p>
+        </div>
+        <div class="visual-panel">
+          <div class="detail-layers">
+            <div class="layer layer-a"><strong>大</strong><span>たるみ・流れ</span></div>
+            <div class="layer layer-b"><strong>中</strong><span>イボ・鱗</span></div>
+            <div class="layer layer-c"><strong>小</strong><span>毛穴・ザラつき</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="STEP 1">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">STEP 1 大きい皮膚の流れ</p>
+          <h2>先に「皮膚の土台」を作る</h2>
+          <ul class="large-list">
+            <li>皮膚の厚み</li>
+            <li>たるみ</li>
+            <li>シワ</li>
+            <li>骨格や筋肉の流れ</li>
+          </ul>
+          <div class="brush-row">
+            <span>ClayBuildup</span><span>Move</span><span>Standard</span><span>DamStandard</span>
+          </div>
+        </div>
+        <div class="visual-panel anatomy-map">
+          <div class="flow-line f1"></div>
+          <div class="flow-line f2"></div>
+          <div class="flow-line f3"></div>
+          <div class="mass m1"></div>
+          <div class="mass m2"></div>
+          <p>大きな流れが先</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="STEP 2">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">STEP 2 中くらいのブツブツ</p>
+          <h2>大きいイボやコブは<br>手作業で配置する</h2>
+          <ul class="large-list accent-bullets">
+            <li>サイズをバラバラにする</li>
+            <li>間隔を均等にしない</li>
+            <li>密度に差をつける</li>
+          </ul>
+          <div class="brush-row">
+            <span>Standard + Alpha</span><span>Inflate</span><span>DamStandard</span>
+          </div>
+        </div>
+        <figure class="image-shell">
+          <img src="assets/toad-warts.jpg" alt="ヒキガエルの丸いイボの参考写真" loading="lazy">
+          <div class="placeholder">assets/toad-warts.jpg</div>
+          <figcaption>丸いイボは密度とサイズ差を見る</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="STEP 3">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">STEP 3 Alphaを使う</p>
+          <h2>同じAlphaでも<br>押し方で自然さが変わる</h2>
+          <div class="two-blocks">
+            <div>
+              <p class="block-title">Stroke</p>
+              <div class="brush-row compact"><span>DragDot</span><span>DragRect</span></div>
+            </div>
+            <div>
+              <p class="block-title">Alpha</p>
+              <p>丸いイボ・鱗・ひび割れ・毛穴</p>
+            </div>
+          </div>
+          <p class="warning">回転・サイズ・強さを変えないと、スタンプ感が出る。</p>
+        </div>
+        <div class="visual-panel stamp-demo">
+          <div class="bad-stamps" aria-label="同じAlphaの繰り返し例">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="good-stamps" aria-label="サイズと回転を変えたAlpha例">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="STEP 4">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">STEP 4 Surface Noise</p>
+          <h2>細かいザラつき・毛穴は<br>Noiseで作る</h2>
+          <div class="principle">
+            <p><strong>手作業</strong> 大きい形</p>
+            <p><strong>Noise</strong> 小さい密度表現</p>
+          </div>
+          <p class="warning">強すぎると、皮膚ではなく岩や砂に見える。</p>
+        </div>
+        <div class="visual-panel noise-visual">
+          <div class="noise-surface"></div>
+          <div class="noise-slider">
+            <span>弱</span><i></i><strong>強すぎ注意</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="STEP 5">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">STEP 5 Layersで管理</p>
+          <h2>ディテールは<br>Layer分けする</h2>
+          <p class="note">後から強さを調整できる状態で作る。</p>
+        </div>
+        <div class="visual-panel layer-stack">
+          <div><span>Layer 4</span><strong>傷・ひび割れ</strong></div>
+          <div><span>Layer 3</span><strong>細かい毛穴</strong></div>
+          <div><span>Layer 2</span><strong>中くらいのブツブツ</strong></div>
+          <div><span>Layer 1</span><strong>大きいシワ</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="生物別">
+      <div class="slide-content split">
+        <div class="lesson">
+          <p class="chapter">生物別の作り分け</p>
+          <h2>種類ごとに<br>「密度」と「流れ」を変える</h2>
+          <div class="species-list">
+            <p><strong>カエル・ヒキガエル</strong> 大きい丸いイボ、背中は密度高め</p>
+            <p><strong>トカゲ・恐竜</strong> 鱗の流れ、関節は細かく、頭や背中は大きめ</p>
+            <p><strong>クリーチャー</strong> コブ、傷、ひび割れ、色ムラを組み合わせる</p>
+          </div>
+        </div>
+        <figure class="image-shell">
+          <img src="assets/lizard-scales-nps.jpg" alt="トカゲの鱗の流れが分かる参考写真" loading="lazy">
+          <div class="placeholder">assets/lizard-scales-nps.jpg</div>
+          <figcaption>鱗は方向とサイズ変化を見る</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="失敗例">
+      <div class="slide-content compare">
+        <div class="compare-panel bad">
+          <p class="chapter">悪い例</p>
+          <h2>全部同じ</h2>
+          <div class="pattern-grid uniform">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <ul>
+            <li>同じ大きさ</li>
+            <li>等間隔</li>
+            <li>全身同じ密度</li>
+          </ul>
+        </div>
+        <div class="compare-panel good">
+          <p class="chapter">良い例</p>
+          <h2>変化がある</h2>
+          <div class="pattern-grid varied">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <ul>
+            <li>Noiseは弱め</li>
+            <li>皮膚の流れに沿う</li>
+            <li>十分な解像度で作る</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide-title="まとめ">
+      <div class="slide-content summary-grid">
+        <div class="lesson">
+          <p class="chapter">作業順まとめ</p>
+          <h2>大 → 中 → 小<br>最後になじませる</h2>
+          <ol class="workflow-list">
+            <li>参考画像を集める</li>
+            <li>大きい皮膚の流れを作る</li>
+            <li>Layerを作る</li>
+            <li>大きいブツブツを手作業で配置</li>
+            <li>Alphaで中ディテールを追加</li>
+            <li>Surface Noiseで細部を追加</li>
+            <li>Smooth / Morph Brushでなじませる</li>
+            <li>Polypaintで色ムラを入れる</li>
+            <li>Normal Mapにベイクする</li>
+          </ol>
+        </div>
+        <div class="closing-card">
+          <p>大きいブツブツは手で作る。</p>
+          <p>細かいブツブツはAlphaとNoiseで作る。</p>
+          <p>最後にSmoothと色ムラでなじませる。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="controls" aria-label="スライド操作">
+    <button class="nav-button" id="prev" type="button" aria-label="前のスライド">‹</button>
+    <span class="counter" id="counter">1 / 10</span>
+    <button class="nav-button" id="next" type="button" aria-label="次のスライド">›</button>
+    <button class="fullscreen-button" id="fullscreen" type="button">Full</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
